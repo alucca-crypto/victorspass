@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>VictorsPass | Michigan Athletics</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue: #00274C;
+  --maize: #FFCB05;
+  --maize2: #D4A500;
+  --white: #FFFFFF;
+  --off: #F7F5EE;
+  --gray: #E0DDD5;
+  --mid: #666666;
+  --dark: #111111;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+
+body{font-family:'Inter',sans-serif;background:var(--blue);color:var(--white);min-height:100vh;overflow-x:hidden}
+
+/* SCREENS */
+.screen{display:none;min-height:100vh;flex-direction:column;animation:up 0.3s ease both}
+.screen.active{display:flex}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* TOP PIP */
+.pres-bar{background:var(--maize);padding:7px 16px;text-align:center;font-size:11px;font-weight:700;letter-spacing:1px;color:var(--blue);flex-shrink:0;text-transform:uppercase}
+
+/* SPLASH */
+#splash{background:var(--blue);align-items:center;justify-content:center;padding:0 22px}
+.splash-inner{display:flex;flex-direction:column;align-items:center;text-align:center;flex:1;padding:36px 0}
+.vp-mark{width:88px;height:88px;background:var(--maize);border-radius:18px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-size:52px;font-weight:800;color:var(--blue);margin:0 auto 20px;box-shadow:0 0 0 6px rgba(255,203,5,.15),0 14px 40px rgba(0,0,0,.4)}
+.vp-title{font-family:'Barlow Condensed';font-size:48px;font-weight:800;letter-spacing:3px;line-height:1}
+.vp-sub{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,203,5,.6);margin:5px 0 32px}
+.splash-desc{font-size:14px;color:rgba(255,255,255,.55);line-height:1.7;max-width:300px;margin-bottom:32px}
+.btn-main{background:var(--maize);color:var(--blue);border:none;padding:16px 36px;font-family:'Barlow Condensed';font-size:22px;font-weight:700;letter-spacing:2px;border-radius:10px;cursor:pointer;width:100%;max-width:320px;transition:all .2s;box-shadow:0 6px 24px rgba(255,203,5,.25)}
+.btn-main:active{transform:scale(.97)}
+.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.45);padding:13px 32px;font-size:13px;border-radius:10px;cursor:pointer;width:100%;max-width:320px;margin-top:10px;transition:all .2s}
+.btn-ghost:active{border-color:var(--maize);color:var(--maize)}
+
+/* ONBOARD */
+#onboarding{background:var(--off);color:var(--dark)}
+.ob-hdr{background:var(--blue);padding:18px 20px 16px;display:flex;align-items:center;gap:12px}
+.step-dot{background:var(--maize);color:var(--blue);width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+.ob-title{font-family:'Barlow Condensed';font-size:22px;letter-spacing:1px;color:var(--white)}
+.ob-body{padding:22px 20px;flex:1;overflow-y:auto}
+.lbl{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:7px}
+.field{width:100%;padding:13px 14px;border:2px solid var(--gray);border-radius:9px;font-size:15px;font-family:'Inter';color:var(--dark);background:white;margin-bottom:18px;outline:none;transition:border-color .2s}
+.field:focus{border-color:var(--blue)}
+.sport-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:20px}
+.sp{padding:12px 8px;border:2px solid var(--gray);border-radius:9px;background:white;cursor:pointer;text-align:center;font-size:12px;font-weight:600;color:var(--mid);transition:all .15s;user-select:none}
+.sp .em{font-size:20px;display:block;margin-bottom:3px}
+.sp.sel{background:var(--blue);color:white;border-color:var(--blue)}
+.sp.sel2{background:var(--maize2);color:white;border-color:var(--maize2)}
+
+/* TRIVIA */
+#trivia{background:var(--off);color:var(--dark)}
+.triv-hdr{background:var(--blue);padding:18px 20px 14px}
+.prog-bar-row{display:flex;gap:6px;margin-top:9px}
+.pb{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.15);transition:background .3s}
+.pb.done{background:var(--maize)}
+.pb.curr{background:rgba(255,203,5,.5)}
+.q-wrap{padding:22px 20px;flex:1}
+.q-num{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--maize2);margin-bottom:5px}
+.q-text{font-size:19px;font-weight:700;color:var(--blue);line-height:1.35;margin-bottom:18px}
+.opt{background:white;border:2px solid var(--gray);border-radius:10px;padding:13px 14px;margin-bottom:9px;cursor:pointer;font-size:14px;color:var(--dark);font-weight:500;display:flex;align-items:center;gap:10px;transition:all .15s}
+.opt:active{background:#EEF2F8}
+.opt.correct{border-color:#22c55e;background:#f0fdf4;color:#15803d}
+.opt.wrong{border-color:#dc2626;background:#fff0f0;color:#dc2626}
+.opt-lt{width:28px;height:28px;border-radius:50%;background:var(--gray);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.opt.correct .opt-lt{background:#22c55e;color:white}
+.opt.wrong .opt-lt{background:#dc2626;color:white}
+
+/* RESULTS */
+#results{background:var(--blue);align-items:center;justify-content:flex-start;padding:36px 22px;text-align:center;overflow-y:auto}
+.r-trophy{font-size:64px;margin-bottom:14px;animation:pop .5s ease .2s both}
+@keyframes pop{0%{transform:scale(0) rotate(-10deg)}70%{transform:scale(1.18)}100%{transform:scale(1)}}
+.r-tier-lbl{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:3px}
+.r-tier{font-family:'Barlow Condensed';font-size:58px;font-weight:800;letter-spacing:3px;color:white;line-height:1;margin-bottom:8px}
+.r-pts{font-family:'JetBrains Mono';font-size:30px;font-weight:700;color:var(--maize)}
+.r-pts-lbl{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:22px}
+.r-card{background:rgba(255,255,255,.06);border-radius:12px;padding:16px;width:100%;max-width:360px;margin-bottom:16px;text-align:left}
+.bk{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px}
+.bk:last-child{border-bottom:none}
+.bk-l{color:rgba(255,255,255,.55)}
+.bk-r{font-family:'JetBrains Mono';font-weight:700;color:var(--maize)}
+.r-proj{background:rgba(255,203,5,.08);border:1px solid rgba(255,203,5,.2);border-radius:12px;padding:14px;width:100%;max-width:360px;margin-bottom:22px;text-align:left}
+.proj-lbl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--maize);margin-bottom:5px}
+.proj-txt{font-size:13px;color:rgba(255,255,255,.8);line-height:1.55}
+.proj-txt strong{color:white}
+
+/* DASHBOARD */
+#dashboard{background:var(--blue);min-height:100vh}
+.dash-top{padding:18px 16px 0;display:flex;align-items:center;justify-content:space-between}
+.dash-greet{font-size:14px;color:rgba(255,255,255,.5)}
+.dash-greet strong{color:white;font-size:16px}
+
+/* TIER CARD */
+.tier-card{margin:14px 14px 0;border-radius:16px;padding:22px 20px;position:relative;overflow:hidden}
+.tier-card::after{content:'';position:absolute;top:-40px;right:-40px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.04)}
+.tc-bronze{background:linear-gradient(135deg,#5C2E0E 0%,#8B4513 100%)}
+.tc-silver{background:linear-gradient(135deg,#2A2A2A 0%,#5A5A5A 100%)}
+.tc-gold{background:linear-gradient(135deg,#5A3A00 0%,#A07000 100%)}
+.tc-maize{background:linear-gradient(135deg,#AA7700 0%,#FFCB05 100%)}
+.tc-lbl{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:2px}
+.tc-maize .tc-lbl{color:rgba(0,20,60,.5)}
+.tc-name{font-family:'Barlow Condensed';font-size:38px;font-weight:800;letter-spacing:2px;color:white;line-height:1}
+.tc-maize .tc-name{color:var(--blue)}
+.tc-pts{font-family:'JetBrains Mono';font-size:26px;font-weight:700;color:white;margin:10px 0 2px}
+.tc-maize .tc-pts{color:var(--blue)}
+.tc-pts-lbl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.tc-maize .tc-pts-lbl{color:rgba(0,20,60,.4)}
+.prog-wrap{margin:14px 0;background:rgba(0,0,0,.2);border-radius:4px;height:7px;overflow:hidden}
+.prog-fill{height:100%;border-radius:4px;background:rgba(255,255,255,.75);transition:width 1.2s ease}
+.tc-maize .prog-fill{background:rgba(0,20,60,.35)}
+.prog-text{font-size:11px;color:rgba(255,255,255,.45)}
+.tc-maize .prog-text{color:rgba(0,20,60,.4)}
+
+/* CHECK-IN NUDGE */
+.nudge{margin:12px 14px;background:rgba(255,203,5,.1);border:1px solid rgba(255,203,5,.25);border-radius:12px;padding:13px 16px;display:flex;align-items:center;gap:12px;cursor:pointer}
+.nudge-text .nt{font-size:13px;font-weight:700;color:var(--maize);margin-bottom:2px}
+.nudge-text .ns{font-size:11px;color:rgba(255,255,255,.45)}
+
+/* TABS */
+.tabs{display:flex;background:rgba(255,255,255,.05);border-radius:10px;margin:10px 14px;padding:3px}
+.tab-btn{flex:1;padding:8px 6px;border:none;background:transparent;color:rgba(255,255,255,.3);font-size:12px;font-weight:600;cursor:pointer;border-radius:8px;transition:all .2s}
+.tab-btn.active{background:var(--maize);color:var(--blue)}
+.tab-content{display:none}
+.tab-content.active{display:block}
+.sec-title{font-family:'Barlow Condensed';font-size:16px;letter-spacing:2px;color:rgba(255,255,255,.35);padding:0 14px;margin-bottom:9px;text-transform:uppercase}
+
+/* POINT HISTORY TABLE */
+.pt-table{margin:0 14px 16px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.06)}
+.pt-hdr{display:grid;grid-template-columns:1fr auto auto;gap:0;background:rgba(255,255,255,.08);padding:10px 14px}
+.pt-hdr span{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.pt-row{display:grid;grid-template-columns:1fr auto auto;gap:0;padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.04);align-items:center}
+.pt-row:last-child{border-bottom:none}
+.pt-row:nth-child(even){background:rgba(255,255,255,.02)}
+.pt-sport{font-size:12px;font-weight:600;color:white}
+.pt-date{font-size:10px;color:rgba(255,255,255,.35);margin-top:2px}
+.pt-type{font-size:10px;color:rgba(255,255,255,.35);text-align:right;padding-right:12px}
+.pt-pts{font-family:'JetBrains Mono';font-size:13px;font-weight:700;color:var(--maize)}
+
+/* SCHEDULE */
+.sched-item{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:rgba(255,255,255,.04);border-radius:10px;margin:0 14px 8px;cursor:pointer;border:1px solid rgba(255,255,255,.05)}
+.si-left{display:flex;align-items:center;gap:10px}
+.si-icon{width:38px;height:38px;border-radius:9px;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:17px;border:1px solid rgba(255,255,255,.08)}
+.si-name{font-size:13px;font-weight:600;color:white}
+.si-detail{font-size:11px;color:rgba(255,255,255,.35);margin-top:2px}
+.si-pts{font-size:11px;font-weight:700;color:var(--maize);flex-shrink:0;text-align:right}
+.si-badge{font-size:9px;background:rgba(255,203,5,.15);color:var(--maize);padding:2px 6px;border-radius:4px;font-weight:700;letter-spacing:.5px;margin-top:3px}
+
+/* STORE */
+.store-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:0 14px 80px}
+.sc{background:rgba(255,255,255,.05);border-radius:12px;padding:14px;border:1px solid rgba(255,255,255,.06)}
+.sc-em{font-size:28px;margin-bottom:7px;display:block}
+.sc-name{font-size:13px;font-weight:700;color:white;margin-bottom:3px}
+.sc-desc{font-size:10px;color:rgba(255,255,255,.38);line-height:1.4;margin-bottom:8px}
+.sc-pts{font-family:'JetBrains Mono';font-size:12px;font-weight:700;color:var(--maize);margin-bottom:7px}
+.sc-btn{width:100%;padding:8px;background:var(--maize);color:var(--blue);border:none;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;transition:opacity .2s}
+.sc-btn:disabled{background:rgba(255,255,255,.08);color:rgba(255,255,255,.25);cursor:not-allowed}
+
+/* LB */
+.lb-item{display:flex;align-items:center;padding:11px 14px;gap:11px;border-bottom:1px solid rgba(255,255,255,.04)}
+.lb-rank{font-family:'Barlow Condensed';font-size:22px;color:rgba(255,255,255,.25);width:24px;text-align:center;flex-shrink:0}
+.lb-rank.gold{color:var(--maize)}
+.lb-av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0}
+.lb-name{font-size:14px;font-weight:600;flex:1}
+.lb-tier{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.3)}
+.lb-pts{font-family:'JetBrains Mono';font-size:14px;font-weight:700;color:var(--maize);flex-shrink:0}
+
+/* CHECK-IN */
+#checkin{background:var(--blue);align-items:center;justify-content:center;padding:36px 22px;text-align:center}
+.venue-card{background:rgba(255,203,5,.09);border:2px solid rgba(255,203,5,.3);border-radius:14px;padding:22px 18px;width:100%;max-width:320px;margin-bottom:24px}
+.venue-icon{font-size:52px;margin-bottom:10px}
+.venue-name{font-family:'Barlow Condensed';font-size:24px;letter-spacing:2px;color:white}
+.venue-game{font-size:12px;color:rgba(255,255,255,.5);margin-top:4px}
+.venue-pts{font-size:13px;color:var(--maize);font-weight:700;margin-top:8px}
+.checkin-main{background:var(--maize);color:var(--blue);border:none;padding:18px 32px;font-family:'Barlow Condensed';font-size:26px;font-weight:800;letter-spacing:2px;border-radius:10px;cursor:pointer;width:100%;max-width:320px;margin-bottom:10px;box-shadow:0 6px 24px rgba(255,203,5,.2);transition:all .2s}
+.checkin-main:active{transform:scale(.97)}
+.checkout-card{background:rgba(0,39,76,.9);border:1px solid rgba(255,203,5,.3);border-radius:14px;padding:18px;width:100%;max-width:320px;margin-bottom:16px}
+.co-title{font-family:'Barlow Condensed';font-size:20px;color:var(--maize);margin-bottom:6px}
+.co-body{font-size:13px;color:rgba(255,255,255,.65);line-height:1.5;margin-bottom:12px}
+.checkout-btn{background:var(--maize);color:var(--blue);border:none;padding:13px 28px;font-family:'Barlow Condensed';font-size:20px;font-weight:800;letter-spacing:1px;border-radius:9px;cursor:pointer;width:100%;transition:all .2s}
+
+/* TOAST */
+.toast{position:fixed;top:14px;right:14px;z-index:999;background:var(--blue);color:white;padding:10px 16px;border-radius:9px;font-family:'Barlow Condensed';font-size:20px;letter-spacing:1px;opacity:0;transform:translateY(-8px);transition:all .3s;border-left:4px solid var(--maize);box-shadow:0 4px 20px rgba(0,0,0,.4)}
+.toast.show{opacity:1;transform:translateY(0)}
+
+/* NAV */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;max-width:390px;margin:0 auto;background:rgba(0,20,48,.97);border-top:1px solid rgba(255,255,255,.07);display:flex;backdrop-filter:blur(12px);z-index:100}
+.nav-btn{flex:1;padding:11px 6px;background:none;border:none;color:rgba(255,255,255,.3);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;letter-spacing:.3px;transition:color .2s}
+.nav-btn.active{color:var(--maize)}
+.nav-icon{font-size:20px}
+
+@media(min-width:480px){
+  .screen{max-width:390px;margin:0 auto}
+  body{display:flex;justify-content:center;background:#0a0f1e}
+  .bottom-nav{left:50%;transform:translateX(-50%);right:auto;width:390px}
+  .toast{right:calc(50% - 195px + 14px)}
+}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash" class="screen active">
+  <div class="pres-bar">🏟 VICTORSPASS LIVE DEMO — SM 111 PITCH DAY</div>
+  <div class="splash-inner">
+    <div class="vp-mark">V</div>
+    <div class="vp-title">VICTORSPASS</div>
+    <div class="vp-sub">Michigan Athletics · Student Loyalty</div>
+    <p class="splash-desc">Check in when you arrive. Stay for the game. Earn points across every Michigan sport.</p>
+    <button class="btn-main" onclick="goTo('onboarding')">BUILD MY PROFILE →</button>
+    <button class="btn-ghost" onclick="goTo('checkin')">📍 Try the Check-In</button>
+  </div>
+  <div style="text-align:center;padding:12px;font-size:11px;color:rgba(255,255,255,.15)">SM 111 · Phase 3 · U-M Athletics</div>
+</div>
+
+<!-- ONBOARDING -->
+<div id="onboarding" class="screen">
+  <div class="ob-hdr">
+    <div class="step-dot">1</div>
+    <div class="ob-title">CREATE YOUR PROFILE</div>
+  </div>
+  <div class="ob-body">
+    <div class="lbl">First Name</div>
+    <input class="field" type="text" id="nameInput" placeholder="e.g. Jordan" maxlength="20">
+    <div class="lbl">Pick up to 3 sports you follow</div>
+    <div class="sport-grid" id="sportGrid">
+      <div class="sp" onclick="toggleSport(this,'football')"><span class="em">🏈</span>Football</div>
+      <div class="sp" onclick="toggleSport(this,'basketball')"><span class="em">🏀</span>Basketball</div>
+      <div class="sp" onclick="toggleSport(this,'hockey')"><span class="em">🏒</span>Hockey</div>
+      <div class="sp" onclick="toggleSport(this,'soccer')"><span class="em">⚽</span>Soccer</div>
+      <div class="sp" onclick="toggleSport(this,'baseball')"><span class="em">⚾</span>Baseball</div>
+      <div class="sp" onclick="toggleSport(this,'softball')"><span class="em">🥎</span>Softball</div>
+      <div class="sp" onclick="toggleSport(this,'volleyball')"><span class="em">🏐</span>Volleyball</div>
+      <div class="sp" onclick="toggleSport(this,'tennis')"><span class="em">🎾</span>Tennis</div>
+    </div>
+    <div class="lbl">Year at Michigan</div>
+    <select class="field" id="yearInput">
+      <option value="">Select year</option>
+      <option>Freshman</option><option>Sophomore</option><option>Junior</option><option>Senior</option>
+    </select>
+    <button class="btn-main" onclick="finishOnboarding()" style="max-width:100%;margin-top:4px">CONTINUE → EARN POINTS</button>
+    <button class="btn-ghost" onclick="goTo('splash')" style="max-width:100%;margin-top:8px">← Back</button>
+  </div>
+</div>
+
+<!-- TRIVIA -->
+<div id="trivia" class="screen">
+  <div class="triv-hdr">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="step-dot" id="trivStep">1</div>
+      <div class="ob-title">EARN YOUR FIRST POINTS</div>
+    </div>
+    <div class="prog-bar-row">
+      <div class="pb curr" id="pd0"></div>
+      <div class="pb" id="pd1"></div>
+      <div class="pb" id="pd2"></div>
+    </div>
+  </div>
+  <div class="q-wrap" id="qArea"></div>
+</div>
+
+<!-- RESULTS -->
+<div id="results" class="screen">
+  <div class="pres-bar">🎉 YOUR STARTING TIER — BASED ON TODAY'S ACTIVITY</div>
+  <div style="display:flex;flex-direction:column;align-items:center;padding:32px 22px;flex:1">
+    <div class="r-trophy" id="rTrophy">🏆</div>
+    <div class="r-tier-lbl">YOUR VICTORSPASS TIER</div>
+    <div class="r-tier" id="rTier">BRONZE</div>
+    <div class="r-pts" id="rPts">0</div>
+    <div class="r-pts-lbl">points earned today</div>
+    <div class="r-card" style="width:100%;max-width:360px">
+      <div class="bk" style="font-weight:700;color:white;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:9px;margin-bottom:4px">Points Breakdown</div>
+      <div class="bk"><span class="bk-l">Profile created</span><span class="bk-r">+100</span></div>
+      <div class="bk"><span class="bk-l">Trivia answers</span><span class="bk-r" id="bkTrivia">+0</span></div>
+      <div class="bk"><span class="bk-l">Check-in bonus</span><span class="bk-r">+50</span></div>
+      <div class="bk" style="color:white;font-weight:700;border-top:1px solid rgba(255,255,255,.1);padding-top:8px;margin-top:4px"><span>Total</span><span class="bk-r" id="bkTotal">0</span></div>
+    </div>
+    <div class="r-proj" style="width:100%;max-width:360px">
+      <div class="proj-lbl">📈 Full Semester Projection</div>
+      <div class="proj-txt" id="projTxt">Loading...</div>
+    </div>
+    <button class="btn-main" onclick="goTo('dashboard')" style="max-width:360px">OPEN MY DASHBOARD →</button>
+    <button class="btn-ghost" onclick="goTo('splash')" style="max-width:360px;margin-top:8px">Start Over</button>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="screen">
+  <div class="dash-top">
+    <div class="dash-greet">Hey, <strong id="dashName">Wolverine</strong> 👋</div>
+    <div style="font-size:18px">🔔</div>
+  </div>
+  <div class="tier-card tc-bronze" id="dashCard">
+    <div class="tc-lbl">YOUR TIER</div>
+    <div class="tc-name" id="dashTier">BRONZE</div>
+    <div class="tc-pts" id="dashPts">0</div>
+    <div class="tc-pts-lbl">VICTORSPASS POINTS</div>
+    <div class="prog-wrap"><div class="prog-fill" id="dashBar" style="width:0%"></div></div>
+    <div class="prog-text" id="dashBarTxt">0 pts to SILVER</div>
+  </div>
+  <div class="nudge" onclick="goTo('checkin')">
+    <div style="font-size:26px">📍</div>
+    <div class="nudge-text">
+      <div class="nt">Men's Soccer vs. Ohio State — TODAY</div>
+      <div class="ns">Check in · +50 pts  ·  Stay bonus · +25 pts</div>
+    </div>
+    <div style="color:var(--maize);font-size:16px;margin-left:auto">→</div>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('history',this)">Points Log</button>
+    <button class="tab-btn" onclick="switchTab('schedule',this)">Schedule</button>
+    <button class="tab-btn" onclick="switchTab('store',this)">Rewards</button>
+    <button class="tab-btn" onclick="switchTab('lb',this)">Leaders</button>
+  </div>
+
+  <div id="tab-history" class="tab-content active">
+    <div class="sec-title">POINTS HISTORY</div>
+    <div class="pt-table">
+      <div class="pt-hdr"><span>Event</span><span>Type</span><span>Pts</span></div>
+      <div id="ptFeed"></div>
+    </div>
+  </div>
+
+  <div id="tab-schedule" class="tab-content">
+    <div class="sec-title">UPCOMING GAMES</div>
+    <div id="schedFeed"></div>
+    <div style="height:70px"></div>
+  </div>
+
+  <div id="tab-store" class="tab-content">
+    <div class="sec-title" style="padding:0 14px 10px">REWARDS STORE</div>
+    <div class="store-grid" id="storeGrid"></div>
+  </div>
+
+  <div id="tab-lb" class="tab-content">
+    <div class="sec-title">LEADERBOARD</div>
+    <div id="lbList"></div>
+    <div style="height:70px"></div>
+  </div>
+
+  <div style="height:70px"></div>
+  <div class="bottom-nav">
+    <button class="nav-btn active" onclick="switchNav(this)"><span class="nav-icon">🏠</span>Home</button>
+    <button class="nav-btn" onclick="goTo('checkin');switchNav(this)"><span class="nav-icon">📍</span>Check In</button>
+    <button class="nav-btn" onclick="switchTab('store',document.querySelectorAll('.tab-btn')[2]);switchNav(this)"><span class="nav-icon">🎁</span>Rewards</button>
+    <button class="nav-btn" onclick="switchTab('lb',document.querySelectorAll('.tab-btn')[3]);switchNav(this)"><span class="nav-icon">🏅</span>Leaders</button>
+  </div>
+</div>
+
+<!-- CHECK-IN -->
+<div id="checkin" class="screen">
+  <div style="padding:26px 22px;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+    <div style="font-family:'Barlow Condensed';font-size:13px;letter-spacing:3px;color:rgba(255,255,255,.4);margin-bottom:18px">📍 YOU'RE AT</div>
+    <div class="venue-card">
+      <div class="venue-icon">⚽</div>
+      <div class="venue-name">U-M SOCCER STADIUM</div>
+      <div class="venue-game">Men's Soccer vs. Ohio State · Today</div>
+      <div class="venue-pts">Check-in: +50 pts  ·  Stay bonus: +25 pts</div>
+    </div>
+    <div id="checkoutWrap" style="display:none;width:100%;max-width:320px">
+      <div class="checkout-card">
+        <div class="co-title">🏁 Stay Bonus Available!</div>
+        <div class="co-body">You're still here — that earns you a stay bonus. Hit Check Out before you leave to claim your extra points.</div>
+        <button class="checkout-btn" onclick="doCheckout()">CHECK OUT (+25 PTS)</button>
+      </div>
+    </div>
+    <button class="checkin-main" id="checkinBtn" onclick="doCheckin()">CHECK IN (+50 PTS)</button>
+    <div style="font-size:12px;color:rgba(255,255,255,.35);margin-bottom:16px">Non-revenue sport · Qualifies for bonus tier points</div>
+    <button class="btn-ghost" onclick="goTo('dashboard')" style="max-width:320px">← Back to Dashboard</button>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const state = { name:'', sports:[], points:0, trivScore:0, checkedIn:false, ptLog:[] };
+const selectedSports = new Set();
+
+const TIERS = [
+  { name:'BRONZE', cls:'tc-bronze', min:0,    max:499,  next:500,  emoji:'🥉' },
+  { name:'SILVER', cls:'tc-silver', min:500,  max:1499, next:1500, emoji:'🥈' },
+  { name:'GOLD',   cls:'tc-gold',   min:1500, max:2999, next:3000, emoji:'🥇' },
+  { name:'MAIZE',  cls:'tc-maize',  min:3000, max:Infinity, next:null, emoji:'🏆' },
+];
+function getTier(p){ return TIERS.find(t=>p>=t.min&&p<=t.max)||TIERS[0]; }
+
+const SCHEDULE = [
+  { em:'⚽', name:"Men's Soccer vs. Ohio State", detail:'Today · U-M Soccer Stadium', pts:'+50 / +25 stay', hot:true },
+  { em:'⚾', name:'Baseball vs. Michigan State', detail:'Friday · Ray Fisher Stadium', pts:'+50 / +25 stay', hot:false },
+  { em:'🎾', name:'Tennis vs. Northwestern',     detail:'Sat · Varsity Tennis Center', pts:'+75 ⚡ / +25 stay', hot:false },
+  { em:'🥎', name:'Softball vs. Indiana',        detail:'Sun · Ocker Field',           pts:'+75 ⚡ / +25 stay', hot:false },
+  { em:'🏈', name:'Football vs. Penn State',     detail:'Oct 4 · Michigan Stadium',    pts:'+50 / +35 4th qtr', hot:false },
+];
+
+const STORE = [
+  { em:'🍕', name:'Concession Credit', desc:'$10 at any Michigan Athletics stand', pts:200 },
+  { em:'🎟', name:'Early Ticket Access', desc:'First in queue for basketball drops', pts:500 },
+  { em:'🪑', name:'Section Upgrade', desc:'Move lower in any non-revenue sport section', pts:800 },
+  { em:'👕', name:'VictorsPass Hoodie', desc:'Exclusive merch — limited run', pts:1200 },
+  { em:'🚪', name:'Locker Room Tour', desc:'Behind-the-scenes Michigan Athletics', pts:2000 },
+  { em:'⭐', name:'Meet a Player', desc:'1-on-1 meet-and-greet with a Wolverine', pts:3000 },
+];
+
+function goTo(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function toggleSport(el,sport){
+  if(selectedSports.has(sport)){
+    selectedSports.delete(sport);
+    el.classList.remove('sel','sel2');
+  } else {
+    if(selectedSports.size>=3){ showToast('Max 3 sports'); return; }
+    selectedSports.add(sport);
+    el.classList.add(selectedSports.size===1?'sel':'sel2');
+  }
+}
+
+function finishOnboarding(){
+  const name=document.getElementById('nameInput').value.trim();
+  if(!name){ alert('Enter your first name!'); return; }
+  if(selectedSports.size===0){ alert('Pick at least one sport!'); return; }
+  state.name=name; state.sports=[...selectedSports]; state.points=100;
+  state.ptLog=[{ sport:'Profile Created', type:'Sign-Up Bonus', pts:100, date:'Today' }];
+  renderQ(0); goTo('trivia');
+}
+
+const Qs = [
+  { t:"Michigan's H.A.I.L. student loyalty program was discontinued in what year?", opts:["2014","2016","2017","2019"], c:2, pts:150 },
+  { t:"FBS college football attendance fell by approximately how much between 2014 and 2018?", opts:["2%","7.6%","14%","22%"], c:1, pts:150 },
+  { t:"Which school currently runs a student loyalty program using the same check-in / check-out mechanic we're proposing?", opts:["Michigan State","Wisconsin","Alabama","Purdue"], c:2, pts:200 },
+];
+let curQ=0, answered=false;
+
+function renderQ(i){
+  if(i>=Qs.length){ finishTrivia(); return; }
+  answered=false;
+  const q=Qs[i];
+  document.getElementById('trivStep').textContent=i+1;
+  ['pd0','pd1','pd2'].forEach((id,j)=>{
+    document.getElementById(id).className='pb'+(j<i?' done':j===i?' curr':'');
+  });
+  document.getElementById('qArea').innerHTML=`
+    <div class="q-num">Question ${i+1} of ${Qs.length} · +${q.pts} pts if correct</div>
+    <div class="q-text">${q.t}</div>
+    ${q.opts.map((o,oi)=>`<div class="opt" id="o${oi}" onclick="ansQ(${i},${oi})"><div class="opt-lt">${String.fromCharCode(65+oi)}</div>${o}</div>`).join('')}
+  `;
+}
+
+function ansQ(qi,oi){
+  if(answered) return; answered=true;
+  const q=Qs[qi], ok=oi===q.c;
+  document.querySelectorAll('.opt').forEach((el,i)=>{
+    if(i===q.c) el.classList.add('correct');
+    else if(i===oi&&!ok) el.classList.add('wrong');
+  });
+  if(ok){
+    state.trivScore+=q.pts; state.points+=q.pts;
+    state.ptLog.push({ sport:'Trivia Q'+(qi+1), type:'Correct Answer', pts:q.pts, date:'Today' });
+    showToast('+'+q.pts+' POINTS!');
+  } else {
+    showToast('Not quite — 0 pts', false);
+  }
+  setTimeout(()=>{ curQ++; renderQ(curQ); }, 1400);
+}
+
+function finishTrivia(){
+  state.points+=50;
+  state.ptLog.push({ sport:'Event Attendance Bonus', type:'Check-In', pts:50, date:'Today' });
+  const tier=getTier(state.points);
+  document.getElementById('rTrophy').textContent=tier.emoji;
+  document.getElementById('rTier').textContent=tier.name;
+  document.getElementById('rPts').textContent=state.points.toLocaleString();
+  document.getElementById('bkTrivia').textContent='+'+state.trivScore;
+  document.getElementById('bkTotal').textContent=state.points.toLocaleString();
+  document.getElementById('projTxt').innerHTML=getProj();
+  buildDash(); goTo('results');
+}
+
+function getProj(){
+  const hasFootball=state.sports.includes('football');
+  const nonRev=state.sports.filter(s=>['soccer','baseball','softball','tennis','volleyball'].includes(s)).length;
+  let proj=state.points;
+  if(hasFootball) proj+=7*(50+35);
+  proj+=nonRev*12*(75+25);
+  proj+=200;
+  const t=getTier(proj);
+  return `Based on your sports, a full semester would earn roughly <strong>${proj.toLocaleString()} points</strong> — putting you in <strong>${t.name}</strong> tier. That unlocks ${t.name==='BRONZE'?'merchandise discounts and non-revenue bundles':t.name==='SILVER'?'priority seating and early basketball queue access':t.name==='GOLD'?'section upgrades at football and a locker room tour':'front-row upgrades, player meet-and-greets, and VIP gameday access'}.`;
+}
+
+function buildDash(){
+  const tier=getTier(state.points);
+  document.getElementById('dashName').textContent=state.name||'Wolverine';
+  document.getElementById('dashTier').textContent=tier.name;
+  document.getElementById('dashPts').textContent=state.points.toLocaleString();
+  const card=document.getElementById('dashCard');
+  card.className='tier-card '+tier.cls;
+  const pct=tier.next?Math.min(100,((state.points-tier.min)/(tier.next-tier.min))*100):100;
+  document.getElementById('dashBar').style.width=pct+'%';
+  const nextIdx=TIERS.indexOf(tier)+1;
+  document.getElementById('dashBarTxt').textContent=tier.next?`${(tier.next-state.points).toLocaleString()} pts to ${TIERS[nextIdx]?.name||'MAX'}`:'Maximum tier reached 🏆';
+
+  // Points log
+  document.getElementById('ptFeed').innerHTML=[...state.ptLog].reverse().map(e=>`
+    <div class="pt-row">
+      <div><div class="pt-sport">${e.sport}</div><div class="pt-date">${e.date}</div></div>
+      <div class="pt-type">${e.type}</div>
+      <div class="pt-pts">+${e.pts}</div>
+    </div>`).join('');
+
+  // Schedule
+  document.getElementById('schedFeed').innerHTML=SCHEDULE.map(g=>`
+    <div class="sched-item" onclick="${g.hot?"goTo('checkin')":"''"}">
+      <div class="si-left">
+        <div class="si-icon">${g.em}</div>
+        <div><div class="si-name">${g.name}</div><div class="si-detail">${g.detail}</div></div>
+      </div>
+      <div style="text-align:right">
+        <div class="si-pts">${g.pts}</div>
+        ${g.hot?'<div class="si-badge">CHECK IN NOW</div>':''}
+      </div>
+    </div>`).join('');
+
+  // Store
+  document.getElementById('storeGrid').innerHTML=STORE.map(r=>`
+    <div class="sc">
+      <span class="sc-em">${r.em}</span>
+      <div class="sc-name">${r.name}</div>
+      <div class="sc-desc">${r.desc}</div>
+      <div class="sc-pts">${r.pts.toLocaleString()} pts</div>
+      <button class="sc-btn" ${state.points>=r.pts?'':'disabled'} onclick="redeem(this,'${r.name}',${r.pts})">${state.points>=r.pts?'REDEEM':'Need more pts'}</button>
+    </div>`).join('');
+
+  // Leaderboard
+  const entries=[
+    {name:state.name||'You',pts:state.points,me:true},
+    {name:'Evan K.',pts:Math.max(state.points+180,360),me:false},
+    {name:'Maya R.',pts:Math.max(state.points+90,280),me:false},
+    {name:'Derek L.',pts:Math.max(state.points-40,150),me:false},
+    {name:'Priya S.',pts:Math.max(state.points-110,80),me:false},
+  ].sort((a,b)=>b.pts-a.pts);
+  const avc=['#FFCB05','#888','#8B4513','#336','#336'];
+  document.getElementById('lbList').innerHTML=entries.map((e,i)=>`
+    <div class="lb-item" style="${e.me?'background:rgba(255,203,5,.05)':''}">
+      <div class="lb-rank ${i===0?'gold':''}">${i+1}</div>
+      <div class="lb-av" style="background:${avc[i]};color:${i===0?'#00274C':'white'}">${e.name[0]}</div>
+      <div style="flex:1"><div class="lb-name">${e.name}${e.me?' (you)':''}</div><div class="lb-tier">${getTier(e.pts).name}</div></div>
+      <div class="lb-pts">${e.pts.toLocaleString()}</div>
+    </div>`).join('');
+}
+
+function redeem(btn,name,pts){
+  if(state.points<pts) return;
+  state.points-=pts;
+  state.ptLog.push({ sport:name, type:'Redeemed', pts:-pts, date:'Today' });
+  buildDash(); showToast('✓ Redeemed: '+name);
+}
+
+function doCheckin(){
+  if(state.checkedIn){ showToast('Already checked in!'); return; }
+  state.checkedIn=true; state.points+=50;
+  state.ptLog.push({ sport:"Soccer vs. Ohio State", type:'Check-In', pts:50, date:'Today' });
+  buildDash(); showToast('+50 PTS — Checked In ✓');
+  document.getElementById('checkinBtn').textContent='CHECKED IN ✓';
+  document.getElementById('checkinBtn').style.opacity='0.5';
+  document.getElementById('checkinBtn').disabled=true;
+  document.getElementById('checkoutWrap').style.display='block';
+}
+
+function doCheckout(){
+  state.points+=25;
+  state.ptLog.push({ sport:"Soccer vs. Ohio State", type:'Stay Bonus', pts:25, date:'Today' });
+  buildDash(); showToast('+25 STAY BONUS — Thanks for staying!');
+  document.getElementById('checkoutWrap').style.display='none';
+  setTimeout(()=>goTo('dashboard'),1000);
+}
+
+function showToast(msg,good=true){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.style.borderLeftColor=good?'var(--maize)':'#888';
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2200);
+}
+function switchTab(name,btn){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+}
+function switchNav(btn){
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
